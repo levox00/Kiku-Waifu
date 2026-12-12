@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bewegungsvorschau</title>
+  <link rel="icon" href="../../lab/viewer/assets/icon.png">
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main>
+    <h1><img class="mark" src="../../lab/viewer/assets/icon.png" alt="">Bewegungsvorschau</h1>
+    <section class="workbench" aria-label="Interaktive Dummy-Animationen">
+      <div class="viewer">
+        <div class="stage">
+          <span class="stage-label">Abstrakte Vorschau</span>
+          <canvas width="320" height="320" role="img" aria-label="Geometrische Figur mit mintgrünem Helm und orangefarbenem Halstuch"></canvas>
+        </div>
+        <div class="transport">
+          <button type="button" id="play">Abspielen</button>
+          <label class="sr" for="timeline">Zeitposition</label>
+          <input type="range" id="timeline" min="0" max="3200" value="0" step="1">
+          <output id="time" for="timeline">0,0 s</output>
+        </div>
+      </div>
+      <aside>
+        <h2>Bewegung</h2>
+        <div id="motions" role="group" aria-label="Bewegung wählen"></div>
+        <div class="strength">
+          <label for="strength">Stärke</label><output id="amount" for="strength">100 %</output>
+          <input type="range" id="strength" min="0" max="100" value="100">
+        </div>
+        <div id="material" hidden>
+          <label for="damping">Dämpfung</label>
+          <select id="damping"></select>
+          <p id="stop-time"></p>
+        </div>
+        <button type="button" id="reset">Zur Neutralpose</button>
+        <p id="error" role="alert" hidden></p>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

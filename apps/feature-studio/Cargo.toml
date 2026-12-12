@@ -1,0 +1,28 @@
+[package]
+name = "feature-studio"
+build = "../build-icon.rs"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde_json = "1"
+rune = { git = "https://github.com/anomalyco/rune", rev = "7e158f0a5db3a7845d274c82d29d51c23104c0e1" }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "7e158f0a5db3a7845d274c82d29d51c23104c0e1", default-features = false }
+rune-theme-opencode = { git = "https://github.com/anomalyco/rune", rev = "7e158f0a5db3a7845d274c82d29d51c23104c0e1" }
+tiny-skia = { version = "=0.11.4", default-features = false, features = ["std", "simd"] }
+
+[profile.dev.package.tiny-skia]
+opt-level = 3
+
+[patch.crates-io]
+winit = { git = "https://github.com/anomalyco/rune", rev = "7e158f0a5db3a7845d274c82d29d51c23104c0e1" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "7e158f0a5db3a7845d274c82d29d51c23104c0e1" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "7e158f0a5db3a7845d274c82d29d51c23104c0e1" }
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "7e158f0a5db3a7845d274c82d29d51c23104c0e1" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "7e158f0a5db3a7845d274c82d29d51c23104c0e1" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "7e158f0a5db3a7845d274c82d29d51c23104c0e1" }
+accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "7e158f0a5db3a7845d274c82d29d51c23104c0e1" }
+accesskit_atspi_common = { git = "https://github.com/anomalyco/rune", rev = "7e158f0a5db3a7845d274c82d29d51c23104c0e1" }
+accesskit_unix = { git = "https://github.com/anomalyco/rune", rev = "7e158f0a5db3a7845d274c82d29d51c23104c0e1" }

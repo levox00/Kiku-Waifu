@@ -1,0 +1,20 @@
+{
+  "repo": "black-forest-labs/flux-3-image-klein-comfy",
+  "revision": "09192d1abae1e57e1a2fcbc5b701cd1d9e2abd51",
+  "sourceRevision": "bfc8889a4497f846416f253a3972a1941ac698b9",
+  "weightDirectory": "flux3-klein-comfy-int8",
+  "tokenizerDirectory": "hf-cache/models--black-forest-labs--flux-3-image-klein/snapshots/3b767ff9b5261d71645e2ec49d87d298d955238d/text_encoder",
+  "expectedFiles": {
+    "diffusion_models/flux3-image-klein-int8-convrot.safetensors": {"bytes":5827874779,"sha256":"847d8933548afd93df4af2cac2498e70891bf28d9dae06d695f536992e168fe2"},
+    "text_encoders/qwen3vl_4b_int8_convrot.safetensors": {"bytes":4858559240,"sha256":"32de113cbf8282b02cbff0794b637b9d6676da09314a1db5a30bcea9bf4ee01c"},
+    "vae/flux2-vae.safetensors": {"bytes":336211292,"sha256":"868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3"}
+  },
+  "tokenizerSha256": {
+    "config.json":"edac7703329133edfc53e46ac0081835144c99d7eebf28b71c732694d435224d",
+    "tokenizer.json":"a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+    "tokenizer_config.json":"c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "chat_template.json":"6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+    "merges.txt":"599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "vocab.json":"ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  }
+}

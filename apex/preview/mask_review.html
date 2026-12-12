@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--PRODUCT_NAME--> · Maskenvergleich</title>
+<!--PRODUCT_ICON-->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5f1;color:#272c2f;font:16px/1.45 'Segoe UI',sans-serif}
+main{max-width:1120px;margin:auto;padding:20px}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 .45em}
+.workbench{display:grid;grid-template-columns: minmax(0,1fr) minmax(230px,290px);gap:20px}
+.stage{height:78vh;height:78dvh;overflow:auto;background:#d6d9d8;border:1px solid #b0b8b7;border-radius:6px}
+canvas{display:block;margin:auto;max-width:100%;max-height:100%;background:repeating-conic-gradient(#dbdeda 0% 25%,#fafaf6 0% 50%) 0 0/16px 16px}
+.zoomed{max-width:none;max-height:none;image-rendering:pixelated}
+label{display:block;margin:0 0 14px;font-weight:600}
+select,input{display:block;width:100%;font:inherit;margin-top:3px;accent-color:#286b64}
+select{padding:7px 8px;color:inherit;background:white;border:1px solid #9daaa6;border-radius:4px}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;align-items:center;gap:8px;font-size:.88rem;margin:.25rem 0}
+li i{width:12px;height:12px;border-radius:2px}
+@media(max-width:650px){main{padding:10px}.workbench{display:flex;flex-direction:column;gap:12px}.stage{height:56vh}.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.controls label{min-width:0}}
+</style>
+<main>
+  <h1>Maskenvergleich</h1>
+  <div class="workbench">
+    <div class="stage" tabindex="0" aria-label="Bildbereich, bei Vergrößerung scrollbar"><canvas role="img" aria-label="Aktuelle Maskenauswahl auf dem Originalraster"></canvas></div>
+    <aside><div class="controls">
+      <label>Ebenensatz<select id="group"></select></label>
+      <label>Haarteil / Ebene<select id="layer"></select></label>
+      <label>Ansicht<select id="view">
+        <option value="overlay">Overlay auf Original</option><option value="source">Original</option>
+        <option value="cutout">Ausschnitt auf Schachbrett</option><option value="alpha">Rohmaske in Graustufen</option>
+      </select></label>
+      <label>Vergrößerung<select id="zoom"><option value="0">Einpassen</option><option value="1">100 %</option><option value="2">200 %</option><option value="4">400 %</option></select></label>
+      <label>Overlay-Deckkraft<input id="opacity" aria-label="Overlay-Deckkraft" type="range" min="0" max="100" value="60"></label>
+    </div><ul id="legend" aria-label="Maskenfarben"></ul><p role="status" id="status">Bilder werden geladen …</p></aside>
+  </div>
+</main>
+<script type="application/json" id="data"><!--REVIEW_DATA--></script>
+<script>
+async function start() {
+  const get = id => document.getElementById(id);
+  const data = JSON.parse(get('data').textContent);
+  async function load(url) {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    return image;
+  }
+  const source = await load(data.source);
+  const canvas = document.querySelector('canvas');
+  canvas.width = source.width;
+  canvas.height = source.height;
+  const ctx = canvas.getContext('2d');
+  const group = get('group'), layer = get('layer'), view = get('view'), zoom = get('zoom');
+  for (const [index, item] of data.groups.entries()) {
+    group.add(new Option(item.name, index));
+    await Promise.all(item.layers.map(async entry => { entry.tile = await load(entry.image); }));
+  }
+  function draw() {
+    const mode = view.value;
+    const items = data.groups[group.selectedIndex].layers;
+    const active = layer.value === 'all' ? items : [items[Number(layer.value)]];
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (mode === 'overlay' || mode === 'source') ctx.drawImage(source, 0, 0);
+    if (mode !== 'source') {
+      ctx.globalAlpha = mode === 'overlay' ? Number(get('opacity').value) / 100 : 1;
+      for (const mask of active) ctx.drawImage(mask.tile, ...mask.xy);
+      ctx.globalAlpha = 1;
+      if (mode === 'cutout' || mode === 'alpha') {
+        ctx.globalCompositeOperation = 'source-in';
+        if (mode === 'cutout') ctx.drawImage(source, 0, 0);
+        else {
+          ctx.fillStyle = 'white';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.globalCompositeOperation = 'destination-over';
+          ctx.fillStyle = 'black';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    }
+    get('opacity').disabled = mode !== 'overlay';
+    get('legend').replaceChildren();
+    if (mode === 'overlay') for (const entry of active) {
+      const li = document.createElement('li'), swatch = document.createElement('i');
+      swatch.style.backgroundColor = entry.color;
+      li.append(swatch, entry.name);
+      get('legend').append(li);
+    }
+  }
+  function chooseGroup() {
+    layer.replaceChildren(new Option('Alle Ebenen', 'all'));
+    for (const [index, entry] of data.groups[group.selectedIndex].layers.entries()) {
+      layer.add(new Option(entry.name, index));
+    }
+    draw();
+  }
+  group.onchange = chooseGroup;
+  layer.onchange = view.onchange = get('opacity').oninput = draw;
+  zoom.onchange = () => {
+    const scale = Number(zoom.value);
+    canvas.classList.toggle('zoomed', scale > 0);
+    canvas.style.width = scale ? canvas.width * scale + 'px' : '';
+  };
+  chooseGroup();
+  get('status').textContent = source.width + ' × ' + source.height + ' Originalpixel';
+}
+start().catch(error => { document.getElementById('status').textContent = 'Laden fehlgeschlagen: ' + error.message; });
+</script>
+</html>

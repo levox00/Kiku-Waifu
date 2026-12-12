@@ -1,0 +1,5 @@
+// Milliseconds and the fraction of the starting eye opening.
+pub fn blink() {
+    [(0, 1.0), (40, 0.75), (80, 0.15), (120, 0.0),
+     (160, 0.0), (200, 0.32), (240, 0.76), (280, 1.0)]
+}

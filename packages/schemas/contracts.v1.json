@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "APEX 2D generation contracts, version 1",
+  "oneOf": [
+    { "$ref": "#/$defs/JobConfig" },
+    { "$ref": "#/$defs/CharacterGraph" },
+    { "$ref": "#/$defs/LayerAsset" },
+    { "$ref": "#/$defs/RigIR" },
+    { "$ref": "#/$defs/MotionClip" },
+    { "$ref": "#/$defs/CapabilitySpec" }
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}(?![\\s\\S])" },
+    "idList": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+    "text": { "type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S" },
+    "unitValue": { "type": "number", "minimum": 0, "maximum": 1 },
+    "coordinate": { "type": "number", "minimum": -1000000000, "maximum": 1000000000 },
+    "pixelSize": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+    "seed": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "timestamp": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "exportTarget": { "enum": ["native", "cubism_authoring", "live2d_runtime", "vts"] },
+    "parentId": { "anyOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+    "point": { "type": "array", "items": { "$ref": "#/$defs/coordinate" }, "minItems": 2, "maxItems": 2 },
+    "uv": { "type": "array", "items": { "$ref": "#/$defs/unitValue" }, "minItems": 2, "maxItems": 2 },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assetId", "sha256"],
+      "properties": {
+        "assetId": { "$ref": "#/$defs/id" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$", "minLength": 64, "maxLength": 64 }
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "$ref": "#/$defs/pixelSize" },
+        "height": { "$ref": "#/$defs/pixelSize" }
+      }
+    },
+    "numericBindings": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "type": "number" }
+    },
+    "JobConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schemaVersion", "jobId", "input", "imageMode", "profile", "baselineRig", "seed", "capabilities", "exportTargets", "budget"],
+      "properties": {
+        "kind": { "const": "JobConfig" },
+        "schemaVersion": { "const": 1, "type": "integer" },
+        "jobId": { "$ref": "#/$defs/id" },
+        "profile": { "$ref": "#/$defs/id" },
+        "baselineRig": { "const": "required" },
+        "imageMode": { "enum": ["single", "multi"] },
+        "input": {
+          "type": "object", "additionalProperties": false, "required": ["primary", "references"],
+          "properties": {
+            "primary": { "$ref": "#/$defs/image" },
+            "references": { "type": "array", "items": { "$ref": "#/$defs/image" } }
+          }
+        },
+        "seed": { "$ref": "#/$defs/seed" },
+        "capabilities": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["id"],
+            "properties": { "id": { "$ref": "#/$defs/id" }, "controls": { "$ref": "#/$defs/numericBindings" } }
+          }
+        },
+        "actions": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["description"],
+            "properties": { "description": { "$ref": "#/$defs/text" }, "durationMs": { "$ref": "#/$defs/timestamp", "minimum": 1 } }
+          }
+        },
+        "exportTargets": { "type": "array", "items": { "$ref": "#/$defs/exportTarget" }, "minItems": 1, "uniqueItems": true },
+        "budget": {
+          "type": "object", "additionalProperties": false, "required": ["allowPaidCalls"],
+          "properties": { "allowPaidCalls": { "type": "boolean" } }
+        }
+      },
+      "if": { "properties": { "imageMode": { "const": "single" } } },
+      "then": { "properties": { "input": { "properties": { "references": { "maxItems": 0 } } } } },
+      "else": { "properties": { "input": { "properties": { "references": { "minItems": 1 } } } } }
+    },
+    "CharacterGraph": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "schemaVersion", "id", "canvas", "regions"],
+      "properties": {
+        "kind": { "const": "CharacterGraph" }, "schemaVersion": { "const": 1, "type": "integer" },
+        "id": { "$ref": "#/$defs/id" }, "canvas": { "$ref": "#/$defs/canvas" },
+        "regions": {
+          "type": "array", "minItems": 1, "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "role", "confidence"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" }, "role": { "$ref": "#/$defs/id" },
+              "parentId": { "$ref": "#/$defs/parentId" }, "confidence": { "$ref": "#/$defs/unitValue" },
+              "landmarks": {
+                "type": "object", "propertyNames": { "$ref": "#/$defs/id" }, "additionalProperties": { "$ref": "#/$defs/point" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "LayerAsset": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "schemaVersion", "id", "regionId", "rgba", "bounds", "provenance"],
+      "properties": {
+        "kind": { "const": "LayerAsset" }, "schemaVersion": { "const": 1, "type": "integer" },
+        "id": { "$ref": "#/$defs/id" }, "regionId": { "$ref": "#/$defs/id" }, "parentId": { "$ref": "#/$defs/parentId" },
+        "rgba": { "$ref": "#/$defs/image" }, "mask": { "$ref": "#/$defs/image" },
+        "uncroppedBounds": { "$ref": "#/$defs/LayerAsset/properties/bounds" },
+          "registeredRgbMask": { "$ref": "#/$defs/image" },
+          "lineage": {
+            "type": "object", "additionalProperties": false, "required": ["fragment"],
+            "oneOf": [{"required": ["preparedLayerId"]}, {"required": ["generatedRecipe"]}],
+            "properties": {
+              "preparedLayerId": { "$ref": "#/$defs/id" }, "generatedRecipe": { "$ref": "#/$defs/id" },
+              "fragment": { "$ref": "#/$defs/id" }
+            }
+          },
+        "bounds": {
+          "type": "object", "additionalProperties": false, "required": ["x", "y", "width", "height"],
+          "properties": {
+            "x": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
+            "y": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
+            "width": { "$ref": "#/$defs/pixelSize" }, "height": { "$ref": "#/$defs/pixelSize" }
+          }
+        },
+        "provenance": {
+          "type": "object", "additionalProperties": false, "required": ["origin", "confidence"],
+          "properties": { "origin": { "enum": ["source_visible", "reconstructed"] }, "confidence": { "$ref": "#/$defs/unitValue" } }
+        }
+      }
+    },
+    "RigIR": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "schemaVersion", "id", "revisionId", "canvas", "layers", "parameters", "deformers", "meshes", "keyforms"],
+      "properties": {
+        "kind": { "const": "RigIR" }, "schemaVersion": { "const": 1, "type": "integer" },
+        "id": { "$ref": "#/$defs/id" }, "revisionId": { "$ref": "#/$defs/id" }, "canvas": { "$ref": "#/$defs/canvas" },
+        "layers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/LayerAsset" } },
+        "parameters": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "minimum", "maximum", "default"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" }, "minimum": { "type": "number" }, "maximum": { "type": "number" },
+              "default": { "type": "number" }, "type": { "enum": ["normal", "blend_shape"] }
+            }
+          }
+        },
+        "deformers": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "type", "pivot"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" }, "type": { "enum": ["affine", "rotation", "warp"] },
+              "parentId": { "$ref": "#/$defs/parentId" }, "pivot": { "$ref": "#/$defs/point" },
+              "bakeParentWarp": { "type": "boolean" },
+              "grid": {
+                "type": "object", "additionalProperties": false, "required": ["rows", "columns", "points"],
+                "properties": {
+                  "rows": { "type": "integer", "minimum": 2 },
+                  "columns": { "type": "integer", "minimum": 2 },
+                  "points": { "type": "array", "minItems": 4, "items": { "$ref": "#/$defs/point" } }
+                }
+              }
+            }
+          }
+        },
+        "meshes": {
+          "type": "array", "minItems": 1, "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "layerId", "vertices", "uvs", "triangles", "drawOrder"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" }, "layerId": { "$ref": "#/$defs/id" }, "deformerId": { "$ref": "#/$defs/parentId" },
+              "vertices": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/point" } },
+              "uvs": { "type": "array", "items": { "$ref": "#/$defs/uv" } },
+              "triangles": {
+                "type": "array", "minItems": 1,
+                "items": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 0 } }
+              },
+              "drawOrder": { "type": "integer" }, "opacity": { "$ref": "#/$defs/unitValue" }, "maskMeshIds": { "$ref": "#/$defs/idList" }
+            }
+          }
+        },
+        "keyforms": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["meshId", "coordinates", "positions"],
+            "properties": {
+              "meshId": { "$ref": "#/$defs/id" }, "coordinates": { "$ref": "#/$defs/numericBindings", "minProperties": 1 },
+              "positions": { "type": "array", "items": { "$ref": "#/$defs/point" } },
+              "opacity": { "$ref": "#/$defs/unitValue" }
+            }
+          }
+        },
+        "deformerKeyforms": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["deformerId", "coordinates", "positions"],
+            "properties": {
+              "deformerId": { "$ref": "#/$defs/id" }, "coordinates": { "$ref": "#/$defs/numericBindings", "minProperties": 1 },
+              "positions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/point" } }
+            }
+          }
+        },
+        "expressions": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "operation", "values"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" }, "operation": { "enum": ["add", "multiply", "overwrite"] },
+              "values": { "$ref": "#/$defs/numericBindings", "minProperties": 1 }
+            }
+          }
+        },
+        "physicsGroups": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "inputs", "outputs"],
+            "oneOf": [{ "required": ["particles"] }, { "required": ["pendulum"] }],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" }, "inputs": { "$ref": "#/$defs/numericBindings", "minProperties": 1 },
+              "outputs": { "$ref": "#/$defs/numericBindings", "minProperties": 1 },
+              "pendulum": {
+                "type": "object", "additionalProperties": false,
+                "required": ["model", "length", "mass", "drag", "gravity", "wind", "pitchDriverId"],
+                "properties": {
+                  "model": { "enum": ["pendulum", "spring_pendulum"] },
+                  "length": { "type": "number", "exclusiveMinimum": 0 },
+                  "mass": { "type": "number", "exclusiveMinimum": 0 },
+                  "drag": { "type": "number", "minimum": 0 },
+                  "gravity": { "$ref": "#/$defs/point" }, "wind": { "$ref": "#/$defs/point" },
+                  "pitchDriverId": { "$ref": "#/$defs/parentId" }
+                }
+              },
+              "particles": {
+                "type": "array", "minItems": 2, "items": {
+                  "type": "object", "additionalProperties": false, "required": ["position", "mobility", "damping"],
+                  "properties": {
+                    "position": { "$ref": "#/$defs/point" }, "mobility": { "$ref": "#/$defs/unitValue" }, "damping": { "$ref": "#/$defs/unitValue" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "MotionClip": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "schemaVersion", "id", "seed", "durationMs", "initialState", "samples"],
+      "properties": {
+        "kind": { "const": "MotionClip" }, "schemaVersion": { "const": 1, "type": "integer" },
+        "id": { "$ref": "#/$defs/id" }, "seed": { "$ref": "#/$defs/seed" }, "durationMs": { "$ref": "#/$defs/timestamp", "minimum": 1 },
+        "initialState": {
+          "type": "object", "additionalProperties": false, "required": ["physicsEnabled", "warmupMs"],
+          "properties": { "physicsEnabled": { "type": "boolean" }, "warmupMs": { "$ref": "#/$defs/timestamp" } }
+        },
+        "samples": {
+          "type": "array", "minItems": 1, "items": {
+            "type": "object", "additionalProperties": false, "required": ["timeMs", "inputs"],
+            "properties": {
+              "timeMs": { "$ref": "#/$defs/timestamp" }, "inputs": { "$ref": "#/$defs/numericBindings" }, "triggers": { "$ref": "#/$defs/idList" }
+            }
+          }
+        }
+      }
+    },
+    "CapabilitySpec": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "schemaVersion", "id", "category", "name", "description", "status", "standard", "requiredRegions", "dependencies", "conflicts", "controls", "runtimeBindings", "exportSupport", "validationCases"],
+      "properties": {
+        "kind": { "const": "CapabilitySpec" }, "schemaVersion": { "const": 1, "type": "integer" },
+        "id": { "$ref": "#/$defs/id" }, "category": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" }, "description": { "$ref": "#/$defs/text" },
+        "status": { "enum": ["planned", "experimental", "validated", "unsupported"] }, "standard": { "type": "boolean" },
+        "requiredRegions": { "$ref": "#/$defs/idList" }, "dependencies": { "$ref": "#/$defs/idList" }, "conflicts": { "$ref": "#/$defs/idList" },
+        "controls": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "minimum", "maximum", "default", "unit"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" }, "minimum": { "type": "number" }, "maximum": { "type": "number" },
+              "default": { "type": "number" }, "unit": { "$ref": "#/$defs/id" }
+            }
+          }
+        },
+        "recipeId": { "$ref": "#/$defs/id" }, "runtimeBindings": { "$ref": "#/$defs/idList" },
+        "preview": {
+          "type": "object", "additionalProperties": false, "required": ["componentId", "clipId", "accuracy"],
+          "properties": {
+            "componentId": { "$ref": "#/$defs/id" }, "clipId": { "$ref": "#/$defs/id" },
+            "accuracy": { "enum": ["abstract", "approximate", "rig"] }
+          }
+        },
+        "exportSupport": {
+          "type": "object", "propertyNames": { "$ref": "#/$defs/exportTarget" },
+          "additionalProperties": { "enum": ["native", "approximated", "plugin-required", "unsupported", "untested"] }
+        },
+        "validationCases": { "$ref": "#/$defs/idList" },
+        "limits": { "type": "array", "items": { "$ref": "#/$defs/text" } }
+      },
+      "if": { "properties": { "status": { "const": "validated" } } },
+      "then": {
+        "required": ["recipeId", "preview"],
+        "properties": { "preview": { "properties": { "accuracy": { "const": "rig" } } }, "runtimeBindings": { "minItems": 1 }, "validationCases": { "minItems": 1 } }
+      }
+    }
+  }
+}
