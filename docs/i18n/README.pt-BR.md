@@ -14,17 +14,24 @@
   <a href="README.ko.md">한국어</a>
 </p>
 
-**O Kiku Waifu permite planejar os movimentos de um avatar VTuber 2D antes do rigging.** Teste uma rotação da cabeça, ajuste a intensidade e identifique as camadas necessárias no desenho. A demonstração usa um personagem de exemplo.
-
-[![Windows x64](https://img.shields.io/badge/desktop-Windows_x64-555555)](#executar-os-aplicativos) [![Rust + Python](https://img.shields.io/badge/tools-Rust_%2B_Python-555555)](../../docs/setup.md)
+**Planeje os movimentos do seu avatar VTuber 2D antes do rigging.** Teste sete movimentos com um personagem de exemplo no navegador, sem instalar o Kiku Waifu, enviar desenhos ou baixar um modelo.
 
 **[Testar no navegador](https://levox00.github.io/Kiku-Waifu/)** · [Executar os aplicativos](#executar-os-aplicativos) · [Guia de compilação](../../docs/setup.md) · [Perguntas](https://github.com/levox00/Kiku/discussions/categories/q-a)
 
-Na [demonstração](https://levox00.github.io/Kiku-Waifu/), escolha **Halstuch nachschwingen** (balanço do lenço). Mude **Dämpfung** (amortecimento) de **Niedrig** (baixo) para **Hoch** (alto). Observe por quanto tempo o lenço continua balançando depois que o personagem para.
+> **Compare dois ajustes**
+>
+> Na [demonstração](https://levox00.github.io/Kiku-Waifu/), escolha **Halstuch nachschwingen** (balanço do lenço). Mude **Dämpfung** (amortecimento) de **Niedrig** (baixo) para **Hoch** (alto).
+>
+> Se estiver pausado, clique em **Abspielen** (reproduzir). O personagem para em 0,8 segundo. Aos 2 segundos, o lenço ainda balança com amortecimento baixo e já está parado com o alto.
 
-Os sete exemplos rodam no navegador sem enviar desenhos nem baixar um modelo. Após clonar o repositório, abra [apex/preview/index.html](../../apex/preview/index.html) localmente para testar offline.
+[![Abrir a demonstração do lenço com amortecimento baixo.](../../docs/media/scarf.png)](https://levox00.github.io/Kiku-Waifu/)
 
-[![Feature Studio com prévia do personagem, controles de movimento e seleção da região do corpo.](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+<details>
+<summary>Testar offline</summary>
+
+Abra [apex/preview/index.html](../../apex/preview/index.html) em uma cópia completa do repositório. Se o personagem não aparecer, verifique se os WebP estão na mesma pasta do HTML.
+
+</details>
 
 ## Executar os aplicativos
 
@@ -41,6 +48,13 @@ No [Feature Studio](../../apps/feature-studio), escolha uma região do corpo e a
 ~~~powershell
 cargo run --locked --manifest-path apps/desktop/Cargo.toml
 ~~~
+
+<details>
+<summary>Ver o Feature Studio no Windows</summary>
+
+[![Feature Studio com prévia do personagem, controles de movimento e seleção da região do corpo.](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+
+</details>
 
 ## Do desenho ao avatar animado
 

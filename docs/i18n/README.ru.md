@@ -14,17 +14,24 @@
   <a href="README.ko.md">한국어</a>
 </p>
 
-**В Kiku Waifu можно спланировать движения 2D-аватара для стримов ещё до риггинга.** Попробуйте повернуть голову, измените амплитуду и определите, какие слои нужны для рисунка. В браузере доступен демонстрационный персонаж.
-
-[![Windows x64](https://img.shields.io/badge/desktop-Windows_x64-555555)](#запуск-приложений) [![Rust + Python](https://img.shields.io/badge/tools-Rust_%2B_Python-555555)](../../docs/setup.md)
+**Спланируйте движения 2D-аватара для стримов до риггинга.** Попробуйте семь движений на демонстрационном персонаже в браузере. Устанавливать Kiku Waifu, загружать рисунки и скачивать модели не нужно.
 
 **[Открыть демо](https://levox00.github.io/Kiku-Waifu/)** · [Запуск приложений](#запуск-приложений) · [Руководство по сборке](../../docs/setup.md) · [Задать вопрос](https://github.com/levox00/Kiku/discussions/categories/q-a)
 
-В [демо](https://levox00.github.io/Kiku-Waifu/) выберите **Halstuch nachschwingen** (колебания шарфа). Измените **Dämpfung** (затухание) с **Niedrig** (слабое) на **Hoch** (сильное). Сравните, как долго шарф колышется после остановки персонажа.
+> **Сравните две настройки**
+>
+> В [демо](https://levox00.github.io/Kiku-Waifu/) выберите **Halstuch nachschwingen** (колебания шарфа). Измените **Dämpfung** (затухание) с **Niedrig** (слабое) на **Hoch** (сильное).
+>
+> Если движение приостановлено, нажмите **Abspielen** (воспроизвести). Персонаж останавливается через 0,8 секунды. На отметке 2 секунды при слабом затухании шарф ещё колышется, а при сильном уже неподвижен.
 
-Все семь примеров работают в браузере. Загружать рисунок или скачивать модель не нужно. После клонирования репозитория откройте [apex/preview/index.html](../../apex/preview/index.html) локально, чтобы попробовать без сети.
+[![Открыть демо с шарфом. На снимке выбрано слабое затухание.](../../docs/media/scarf.png)](https://levox00.github.io/Kiku-Waifu/)
 
-[![Предпросмотр персонажа, управление движением и выбор части тела в Feature Studio.](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+<details>
+<summary>Запуск демо без сети</summary>
+
+Откройте [apex/preview/index.html](../../apex/preview/index.html) в полной копии репозитория. Если персонаж не виден, проверьте, что файлы WebP лежат рядом с HTML.
+
+</details>
 
 ## Запуск приложений
 
@@ -41,6 +48,13 @@ cargo run --locked --manifest-path apps/feature-studio/Cargo.toml
 ~~~powershell
 cargo run --locked --manifest-path apps/desktop/Cargo.toml
 ~~~
+
+<details>
+<summary>Посмотреть Feature Studio в Windows</summary>
+
+[![Предпросмотр персонажа, управление движением и выбор части тела в Feature Studio.](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+
+</details>
 
 ## От рисунка к живому аватару
 

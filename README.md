@@ -14,17 +14,24 @@
   <a href="docs/i18n/README.ko.md">한국어</a>
 </p>
 
-**Kiku Waifu lets you plan how a 2D VTuber avatar moves before rigging.** Try a head turn, adjust its intensity and identify the layers your drawing needs. The browser demo uses a sample character.
-
-[![Windows x64](https://img.shields.io/badge/desktop-Windows_x64-555555)](#run-the-desktop-apps) [![Rust + Python](https://img.shields.io/badge/tools-Rust_%2B_Python-555555)](docs/setup.md)
+**Plan how your 2D VTuber avatar moves before rigging.** Try seven motions with a sample character in your browser. You can experiment without installing Kiku Waifu, uploading artwork or downloading a model.
 
 **[Open the live demo](https://levox00.github.io/Kiku-Waifu/)** · [Run the desktop apps](#run-the-desktop-apps) · [Build guide](docs/setup.md) · [Questions](https://github.com/levox00/Kiku/discussions/categories/q-a)
 
-In the [demo](https://levox00.github.io/Kiku-Waifu/), select **Halstuch nachschwingen** (scarf motion). Switch **Dämpfung** (damping) from **Niedrig** (low) to **Hoch** (high). Watch how long the scarf keeps moving after the character stops.
+> **Compare two settings**
+>
+> In the [demo](https://levox00.github.io/Kiku-Waifu/), select **Halstuch nachschwingen** (scarf motion). Switch **Dämpfung** (damping) from **Niedrig** (low) to **Hoch** (high).
+>
+> If paused, press **Abspielen** (play). The character stops at 0.8 seconds. At 2 seconds, the scarf is still swinging with low damping. With high damping it has already stopped.
 
-All seven studies run in your browser. You can try them without uploading artwork or downloading a model. After cloning, open [apex/preview/index.html](apex/preview/index.html) locally to use them offline.
+[![Open the scarf demo. The preview shows the low damping setting.](docs/media/scarf.png)](https://levox00.github.io/Kiku-Waifu/)
 
-[![Feature Studio with a character preview, motion controls and a body region selector.](docs/media/feature-studio.png)](docs/media/feature-studio.png)
+<details>
+<summary>Trying the demo offline?</summary>
+
+Open [apex/preview/index.html](apex/preview/index.html) in a full checkout. If the character is missing, keep the WebP files next to the HTML file.
+
+</details>
 
 ## Run the desktop apps
 
@@ -41,6 +48,13 @@ In [Feature Studio](apps/feature-studio), choose a body region and adjust the mo
 ~~~powershell
 cargo run --locked --manifest-path apps/desktop/Cargo.toml
 ~~~
+
+<details>
+<summary>See Feature Studio on Windows</summary>
+
+[![Feature Studio with a character preview, motion controls and a body region selector.](docs/media/feature-studio.png)](docs/media/feature-studio.png)
+
+</details>
 
 ## From artwork to a live avatar
 

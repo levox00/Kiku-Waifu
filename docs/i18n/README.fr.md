@@ -14,17 +14,24 @@
   <a href="README.ko.md">한국어</a>
 </p>
 
-**Avec Kiku Waifu, préparez les mouvements de votre avatar VTuber 2D avant le rigging.** Essayez une rotation de tête, réglez son amplitude et repérez les calques nécessaires à votre dessin. La démo utilise un personnage fourni.
-
-[![Windows x64](https://img.shields.io/badge/desktop-Windows_x64-555555)](#lancer-les-applications) [![Rust + Python](https://img.shields.io/badge/tools-Rust_%2B_Python-555555)](../../docs/setup.md)
+**Préparez les mouvements de votre avatar VTuber 2D avant le rigging.** Essayez sept mouvements avec un personnage de démonstration dans le navigateur, sans installer Kiku Waifu, envoyer de dessin ni télécharger de modèle.
 
 **[Essayer la démo](https://levox00.github.io/Kiku-Waifu/)** · [Lancer les applications](#lancer-les-applications) · [Guide de compilation](../../docs/setup.md) · [Questions](https://github.com/levox00/Kiku/discussions/categories/q-a)
 
-Dans la [démo](https://levox00.github.io/Kiku-Waifu/), choisissez **Halstuch nachschwingen** (balancement du foulard). Faites passer **Dämpfung** (amortissement) de **Niedrig** (faible) à **Hoch** (fort). Observez combien de temps le foulard continue à bouger après l’arrêt du personnage.
+> **Comparer deux réglages**
+>
+> Dans la [démo](https://levox00.github.io/Kiku-Waifu/), choisissez **Halstuch nachschwingen** (balancement du foulard). Faites passer **Dämpfung** (amortissement) de **Niedrig** (faible) à **Hoch** (fort).
+>
+> Si la démo est en pause, cliquez sur **Abspielen** (lecture). Le personnage s’arrête à 0,8 seconde. À 2 secondes, le foulard bouge encore avec un amortissement faible et reste immobile avec un amortissement fort.
 
-Les sept exemples fonctionnent dans le navigateur sans envoyer de dessin ni télécharger de modèle. Une fois le dépôt cloné, ouvrez [apex/preview/index.html](../../apex/preview/index.html) localement pour les essayer hors ligne.
+[![Ouvrir la démo du foulard avec un amortissement faible.](../../docs/media/scarf.png)](https://levox00.github.io/Kiku-Waifu/)
 
-[![Feature Studio avec aperçu du personnage, réglages du mouvement et choix de la partie du corps.](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+<details>
+<summary>Essayer la démo hors ligne</summary>
+
+Ouvrez [apex/preview/index.html](../../apex/preview/index.html) dans une copie complète du dépôt. Si le personnage manque, vérifiez que les WebP sont dans le même dossier que le fichier HTML.
+
+</details>
 
 ## Lancer les applications
 
@@ -41,6 +48,13 @@ Dans [Feature Studio](../../apps/feature-studio), choisissez une partie du corps
 ~~~powershell
 cargo run --locked --manifest-path apps/desktop/Cargo.toml
 ~~~
+
+<details>
+<summary>Voir Feature Studio sous Windows</summary>
+
+[![Feature Studio avec aperçu du personnage, réglages du mouvement et choix de la partie du corps.](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+
+</details>
 
 ## Du dessin à l’avatar animé
 

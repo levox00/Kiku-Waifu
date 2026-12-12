@@ -14,17 +14,24 @@
   <strong>한국어</strong>
 </p>
 
-**Kiku Waifu로 리깅 전에 2D 버튜버 아바타의 동작을 설계하세요.** 고개를 돌려 보고 움직임의 강도를 조절하며 원화에 필요한 레이어를 확인할 수 있습니다. 브라우저 데모는 예시 캐릭터를 사용합니다.
-
-[![Windows x64](https://img.shields.io/badge/desktop-Windows_x64-555555)](#데스크톱-앱-실행) [![Rust + Python](https://img.shields.io/badge/tools-Rust_%2B_Python-555555)](../../docs/setup.md)
+**리깅 전에 2D 버튜버 아바타의 동작을 설계하세요.** 브라우저에서 예시 캐릭터로 일곱 가지 동작을 시험할 수 있습니다. Kiku Waifu 설치, 원화 업로드, 모델 다운로드는 필요 없습니다.
 
 **[데모 체험](https://levox00.github.io/Kiku-Waifu/)** · [데스크톱 앱 실행](#데스크톱-앱-실행) · [빌드 안내](../../docs/setup.md) · [질문하기](https://github.com/levox00/Kiku/discussions/categories/q-a)
 
-[데모](https://levox00.github.io/Kiku-Waifu/)에서 **Halstuch nachschwingen**(스카프 흔들림)을 선택하세요. **Dämpfung**(감쇠)을 **Niedrig**(낮음)에서 **Hoch**(높음)로 바꿔 캐릭터가 멈춘 뒤 스카프가 얼마나 오래 흔들리는지 비교하세요.
+> **두 설정 비교하기**
+>
+> [데모](https://levox00.github.io/Kiku-Waifu/)에서 **Halstuch nachschwingen**(스카프 흔들림)을 선택하세요. **Dämpfung**(감쇠)을 **Niedrig**(낮음)에서 **Hoch**(높음)로 바꾸세요.
+>
+> 일시 정지 상태라면 **Abspielen**(재생)을 누르세요. 캐릭터는 0.8초에 멈춥니다. 2초 지점에서 감쇠가 낮으면 스카프가 아직 흔들리고 높으면 이미 멈춰 있습니다.
 
-일곱 가지 예제가 모두 브라우저에서 실행됩니다. 원화를 올리거나 모델을 내려받을 필요가 없습니다. 저장소를 복제한 뒤 [apex/preview/index.html](../../apex/preview/index.html)을 로컬에서 열면 오프라인에서도 사용할 수 있습니다.
+[![스카프 데모 열기. 화면은 감쇠가 낮은 설정입니다.](../../docs/media/scarf.png)](https://levox00.github.io/Kiku-Waifu/)
 
-[![캐릭터 미리보기와 동작 조절, 신체 부위 선택 도구가 표시된 Feature Studio.](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+<details>
+<summary>오프라인에서 사용하기</summary>
+
+저장소 전체를 복제한 뒤 [apex/preview/index.html](../../apex/preview/index.html)을 여세요. 캐릭터가 보이지 않으면 WebP와 HTML 파일이 같은 폴더에 있는지 확인하세요.
+
+</details>
 
 ## 데스크톱 앱 실행
 
@@ -41,6 +48,13 @@ cargo run --locked --manifest-path apps/feature-studio/Cargo.toml
 ~~~powershell
 cargo run --locked --manifest-path apps/desktop/Cargo.toml
 ~~~
+
+<details>
+<summary>Windows용 Feature Studio 화면 보기</summary>
+
+[![캐릭터 미리보기와 동작 조절, 신체 부위 선택 도구가 표시된 Feature Studio.](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+
+</details>
 
 ## 원화에서 움직이는 아바타까지
 

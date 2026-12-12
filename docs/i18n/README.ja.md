@@ -14,17 +14,24 @@
   <a href="README.ko.md">한국어</a>
 </p>
 
-**Kiku Waifu でリギングの前に 2D VTuber アバターの動きを設計できます。** 顔を左右に向け、動きの強さを変え、原画に必要なレイヤーを確認しましょう。ブラウザ版デモではサンプルキャラクターを使います。
-
-[![Windows x64](https://img.shields.io/badge/desktop-Windows_x64-555555)](#デスクトップアプリを起動) [![Rust + Python](https://img.shields.io/badge/tools-Rust_%2B_Python-555555)](../../docs/setup.md)
+**リギングの前に 2D VTuber アバターの動きを設計できます。** ブラウザでサンプルキャラクターの 7 種類の動きを試せます。Kiku Waifu のインストール、原画のアップロード、モデルのダウンロードは不要です。
 
 **[デモを試す](https://levox00.github.io/Kiku-Waifu/)** · [デスクトップアプリを起動](#デスクトップアプリを起動) · [ビルド手順](../../docs/setup.md) · [質問する](https://github.com/levox00/Kiku/discussions/categories/q-a)
 
-[デモ](https://levox00.github.io/Kiku-Waifu/)で **Halstuch nachschwingen**（スカーフの揺れ）を選び、**Dämpfung**（減衰）を **Niedrig**（弱）から **Hoch**（強）に変更します。キャラクターが止まってから揺れが収まるまでの時間を比べてください。
+> **2 つの設定を比較**
+>
+> [デモ](https://levox00.github.io/Kiku-Waifu/)で **Halstuch nachschwingen**（スカーフの揺れ）を選び、**Dämpfung**（減衰）を **Niedrig**（弱）から **Hoch**（強）に変更します。
+>
+> 一時停止中の場合は **Abspielen**（再生）を押します。キャラクターは 0.8 秒で止まります。2 秒の時点で、減衰が弱いとスカーフはまだ揺れていますが、強いと既に止まっています。
 
-全 7 種類をブラウザで試せます。原画のアップロードもモデルのダウンロードも不要です。クローン後に [apex/preview/index.html](../../apex/preview/index.html) をローカルで開けばオフラインでも動作します。
+[![スカーフのデモを開く。画像では弱い減衰を選択しています。](../../docs/media/scarf.png)](https://levox00.github.io/Kiku-Waifu/)
 
-[![Feature Studio のキャラクタープレビュー、モーション操作、部位の選択画面。](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+<details>
+<summary>オフラインで試す</summary>
+
+リポジトリ全体をクローンし、[apex/preview/index.html](../../apex/preview/index.html) を開きます。キャラクターが表示されない場合は HTML と同じ場所に WebP ファイルがあるか確認してください。
+
+</details>
 
 ## デスクトップアプリを起動
 
@@ -41,6 +48,13 @@ cargo run --locked --manifest-path apps/feature-studio/Cargo.toml
 ~~~powershell
 cargo run --locked --manifest-path apps/desktop/Cargo.toml
 ~~~
+
+<details>
+<summary>Windows 版 Feature Studio の画面を見る</summary>
+
+[![Feature Studio のキャラクタープレビュー、モーション操作、部位の選択画面。](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+
+</details>
 
 ## 原画から動くアバターへ
 

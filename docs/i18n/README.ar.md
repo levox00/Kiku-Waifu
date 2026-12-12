@@ -16,28 +16,32 @@
 
 <div dir="rtl">
 
-**خطّط لحركات شخصية VTuber ثنائية الأبعاد في Kiku Waifu قبل إعداد مفاصلها.** جرّب تدوير الرأس وعدّل شدة الحركة وحدد طبقات الرسم اللازمة. يستخدم العرض في المتصفح شخصية تجريبية.
-
-<p align="right" dir="ltr">
-  <a href="#تشغيل-تطبيقات-سطح-المكتب"><img alt="Windows x64" src="https://img.shields.io/badge/desktop-Windows_x64-555555"></a>
-  <a href="../../docs/setup.md"><img alt="Rust + Python" src="https://img.shields.io/badge/tools-Rust_%2B_Python-555555"></a>
-</p>
+**خطّط لحركات شخصية VTuber ثنائية الأبعاد قبل إعداد مفاصلها.** جرّب سبع حركات بشخصية تجريبية في المتصفح دون تثبيت Kiku Waifu أو رفع صور أو تنزيل نموذج.
 
 **[جرّب العرض المباشر](https://levox00.github.io/Kiku-Waifu/)** · [تشغيل تطبيقات سطح المكتب](#تشغيل-تطبيقات-سطح-المكتب) · [دليل البناء](../../docs/setup.md) · [أسئلة](https://github.com/levox00/Kiku/discussions/categories/q-a)
 
-في [العرض التجريبي](https://levox00.github.io/Kiku-Waifu/) اختر **Halstuch nachschwingen** (تأرجح الوشاح). غيّر **Dämpfung** (التخميد) من **Niedrig** (منخفض) إلى **Hoch** (مرتفع). لاحظ كم يستمر الوشاح في التأرجح بعد توقف الشخصية.
-
-تعمل التجارب السبع في متصفحك دون رفع رسومات أو تنزيل نموذج. بعد استنساخ المستودع، افتح [apex/preview/index.html](../../apex/preview/index.html) محليًا لتجربتها دون اتصال.
+> **قارن بين إعدادين**
+>
+> في [العرض التجريبي](https://levox00.github.io/Kiku-Waifu/) اختر **Halstuch nachschwingen** (تأرجح الوشاح). غيّر **Dämpfung** (التخميد) من **Niedrig** (منخفض) إلى **Hoch** (مرتفع).
+>
+> إذا كان العرض متوقفًا فاضغط **Abspielen** (تشغيل). تتوقّف الشخصية بعد 0.8 ثانية. بعد مرور ثانيتين يظلّ الوشاح يتأرجح مع التخميد المنخفض، بينما يكون قد استقرّ مع التخميد المرتفع.
 
 </div>
 
 <div dir="ltr">
 
-[![معاينة للشخصية في Feature Studio إلى جانب أدوات التحكم بالحركة واختيار منطقة الجسم.](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+[![افتح تجربة الوشاح. تعرض الصورة التخميد المنخفض.](../../docs/media/scarf.png)](https://levox00.github.io/Kiku-Waifu/)
 
 </div>
 
 <div dir="rtl">
+
+<details>
+<summary>تشغيل العرض دون اتصال</summary>
+
+افتح [apex/preview/index.html](../../apex/preview/index.html) في نسخة كاملة من المستودع. إذا لم تظهر الشخصية، فتأكّد من وجود ملفات WebP بجوار ملف HTML.
+
+</details>
 
 ## تشغيل تطبيقات سطح المكتب
 
@@ -70,6 +74,17 @@ cargo run --locked --manifest-path apps/desktop/Cargo.toml
 </div>
 
 <div dir="rtl">
+
+<details>
+<summary>عرض واجهة Feature Studio على Windows</summary>
+
+<div dir="ltr">
+
+[![معاينة للشخصية في Feature Studio إلى جانب أدوات التحكم بالحركة واختيار منطقة الجسم.](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+
+</div>
+
+</details>
 
 ## من الرسم إلى شخصية متحركة
 

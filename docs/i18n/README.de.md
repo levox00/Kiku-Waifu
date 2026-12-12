@@ -14,17 +14,24 @@
   <a href="README.ko.md">한국어</a>
 </p>
 
-**Mit Kiku Waifu planst du vor dem Rigging, wie sich dein 2D-VTuber-Avatar bewegen soll.** Probiere eine Kopfdrehung aus, ändere die Stärke und prüfe, welche Ebenen deine Zeichnung braucht. Die Browserdemo nutzt eine Beispielfigur.
-
-[![Windows x64](https://img.shields.io/badge/desktop-Windows_x64-555555)](#desktop-apps-starten) [![Rust + Python](https://img.shields.io/badge/tools-Rust_%2B_Python-555555)](../../docs/setup.md)
+**Plane vor dem Rigging, wie sich dein 2D-VTuber-Avatar bewegt.** Probiere sieben Bewegungen mit einer Beispielfigur direkt im Browser aus. Das geht ohne Installation, eigene Bilder oder Modelldownload.
 
 **[Live-Demo starten](https://levox00.github.io/Kiku-Waifu/)** · [Desktop-Apps starten](#desktop-apps-starten) · [Build-Anleitung](../../docs/setup.md) · [Fragen](https://github.com/levox00/Kiku/discussions/categories/q-a)
 
-Wähle in der [Demo](https://levox00.github.io/Kiku-Waifu/) **Halstuch nachschwingen**. Stelle die **Dämpfung** von **Niedrig** auf **Hoch**. Beobachte, wie lange sich das Tuch noch bewegt, nachdem die Figur stehen geblieben ist.
+> **Zwei Einstellungen vergleichen**
+>
+> Wähle in der [Demo](https://levox00.github.io/Kiku-Waifu/) **Halstuch nachschwingen**. Stelle die **Dämpfung** von **Niedrig** auf **Hoch**.
+>
+> Falls die Vorschau pausiert, drücke **Abspielen**. Die Figur stoppt nach 0,8 Sekunden. Nach zwei Sekunden schwingt das Halstuch bei niedriger Dämpfung noch nach. Bei hoher Dämpfung steht es dann schon still.
 
-Alle sieben Beispiele laufen im Browser. Du brauchst weder eine eigene Zeichnung hochzuladen noch ein Modell herunterzuladen. Öffne nach dem Klonen [apex/preview/index.html](../../apex/preview/index.html) lokal für die Offline-Demo.
+[![Halstuch-Demo öffnen. Die Vorschau zeigt die niedrige Dämpfung.](../../docs/media/scarf.png)](https://levox00.github.io/Kiku-Waifu/)
 
-[![Feature Studio mit Figurenvorschau, Bewegungssteuerung und Auswahl der Körperregion.](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+<details>
+<summary>Demo offline nutzen</summary>
+
+Öffne nach dem Klonen [apex/preview/index.html](../../apex/preview/index.html). Fehlt die Figur, prüfe, ob die WebP-Dateien neben der HTML-Datei liegen.
+
+</details>
 
 ## Desktop-Apps starten
 
@@ -41,6 +48,13 @@ Wähle in [Feature Studio](../../apps/feature-studio) eine Körperregion und pas
 ~~~powershell
 cargo run --locked --manifest-path apps/desktop/Cargo.toml
 ~~~
+
+<details>
+<summary>Feature Studio unter Windows ansehen</summary>
+
+[![Feature Studio mit Figurenvorschau, Bewegungssteuerung und Auswahl der Körperregion.](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+
+</details>
 
 ## Von der Zeichnung zum Avatar
 

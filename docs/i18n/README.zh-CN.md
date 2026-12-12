@@ -14,17 +14,24 @@
   <a href="README.ko.md">한국어</a>
 </p>
 
-**用 Kiku Waifu 在绑定前规划 2D 虚拟主播的动作**。试着让角色转头，调整动作幅度，看看原画需要拆分成哪些图层。网页版演示使用示例角色。
-
-[![Windows x64](https://img.shields.io/badge/desktop-Windows_x64-555555)](#运行桌面应用) [![Rust + Python](https://img.shields.io/badge/tools-Rust_%2B_Python-555555)](../../docs/setup.md)
+**在绑定之前规划好 2D 虚拟主播的动作。** 用示例角色直接在浏览器里试试七种动作。无需安装 Kiku Waifu、上传原画或下载模型。
 
 **[在线体验](https://levox00.github.io/Kiku-Waifu/)** · [运行桌面应用](#运行桌面应用) · [构建指南](../../docs/setup.md) · [提问](https://github.com/levox00/Kiku/discussions/categories/q-a)
 
-在[演示](https://levox00.github.io/Kiku-Waifu/)中选择 **Halstuch nachschwingen**（围巾摆动）。把 **Dämpfung**（阻尼）从 **Niedrig**（低）改成 **Hoch**（高），观察角色停下后围巾还会摆动多久。
+> **对比两种设置**
+>
+> 在[演示](https://levox00.github.io/Kiku-Waifu/)中选择 **Halstuch nachschwingen**（围巾摆动）。把 **Dämpfung**（阻尼）从 **Niedrig**（低）改成 **Hoch**（高）。
+>
+> 如果演示已暂停，请点击 **Abspielen**（播放）。角色在 0.8 秒时停下。播放到第 2 秒时，低阻尼的围巾仍在摆动，高阻尼的围巾已经静止。
 
-全部七个示例都能在浏览器中运行，无需上传原画或下载模型。克隆仓库后，可在本地打开 [apex/preview/index.html](../../apex/preview/index.html) 离线体验。
+[![打开围巾演示。截图中使用的是低阻尼。](../../docs/media/scarf.png)](https://levox00.github.io/Kiku-Waifu/)
 
-[![Feature Studio 中的角色预览、动作控制和身体部位选择器。](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+<details>
+<summary>离线体验</summary>
+
+在完整的仓库副本中打开 [apex/preview/index.html](../../apex/preview/index.html)。若看不到角色，请确认 WebP 文件与 HTML 文件在同一目录下。
+
+</details>
 
 ## 运行桌面应用
 
@@ -41,6 +48,13 @@ cargo run --locked --manifest-path apps/feature-studio/Cargo.toml
 ~~~powershell
 cargo run --locked --manifest-path apps/desktop/Cargo.toml
 ~~~
+
+<details>
+<summary>查看 Windows 版 Feature Studio</summary>
+
+[![Feature Studio 中的角色预览、动作控制和身体部位选择器。](../../docs/media/feature-studio.png)](../../docs/media/feature-studio.png)
+
+</details>
 
 ## 从原画到动态角色
 
