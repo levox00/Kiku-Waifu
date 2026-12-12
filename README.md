@@ -1,31 +1,34 @@
-# <img src="lab/viewer/assets/mark.svg" width="38" alt=""> Kiku Waifu
+<h1 align="center"><img src="docs/media/header.svg" width="100%" alt="Kiku Waifu"></h1>
 
-**Plan how a 2D VTuber avatar moves before you start rigging.** Try a head turn,
-change its intensity and inspect the artwork layers you need for that movement.
-Creator and Feature Studio run locally on Windows with Rust and Python tools.
+<p align="center" dir="ltr">
+  <strong>English</strong> ·
+  <a href="docs/i18n/README.de.md">Deutsch</a> ·
+  <a href="docs/i18n/README.es.md">Español</a> ·
+  <a href="docs/i18n/README.fr.md">Français</a> ·
+  <a href="docs/i18n/README.pt-BR.md">Português (BR)</a> ·
+  <a href="docs/i18n/README.ru.md">Русский</a> ·
+  <a href="docs/i18n/README.ar.md">العربية</a> ·
+  <a href="docs/i18n/README.zh-CN.md">简体中文</a> ·
+  <a href="docs/i18n/README.zh-TW.md">繁體中文</a> ·
+  <a href="docs/i18n/README.ja.md">日本語</a> ·
+  <a href="docs/i18n/README.ko.md">한국어</a>
+</p>
 
-[![Try the motion demo](https://img.shields.io/badge/Play_motion_demo-In_your_browser-387661)](https://levox00.github.io/Kiku-Waifu/)
-[![Desktop](https://img.shields.io/badge/desktop-Windows_x64-555555)](#run-the-desktop-apps)
-[![Tools](https://img.shields.io/badge/tools-Rust_%2B_Python-555555)](docs/setup.md)
+**Kiku Waifu lets you plan how a 2D VTuber avatar moves before rigging.** Try a head turn, adjust its intensity and identify the layers your drawing needs. The browser demo uses a sample character.
 
-**[Run the desktop apps](#run-the-desktop-apps)** · [Build guide](docs/setup.md) · [From artwork to an avatar](#from-artwork-to-a-live-avatar) · [Ask a question](https://github.com/levox00/Kiku/discussions/categories/q-a)
+[![Windows x64](https://img.shields.io/badge/desktop-Windows_x64-555555)](#run-the-desktop-apps) [![Rust + Python](https://img.shields.io/badge/tools-Rust_%2B_Python-555555)](docs/setup.md)
 
-Try **Halstuch nachschwingen** in the [live demo](https://levox00.github.io/Kiku-Waifu/) (German controls).
-Switch **Dämpfung** from **Niedrig** to **Hoch** and watch how quickly the scarf
-settles after the character stops. All seven studies run in your browser with a
-sample character. No upload or model download is needed.
+**[Open the live demo](https://levox00.github.io/Kiku-Waifu/)** · [Run the desktop apps](#run-the-desktop-apps) · [Build guide](docs/setup.md) · [Questions](https://github.com/levox00/Kiku/discussions/categories/q-a)
 
-[![Feature Studio showing a character preview, movement controls and body region selector](docs/media/feature-studio.png)](docs/media/feature-studio.png)
+In the [demo](https://levox00.github.io/Kiku-Waifu/), select **Halstuch nachschwingen** (scarf motion). Switch **Dämpfung** (damping) from **Niedrig** (low) to **Hoch** (high). Watch how long the scarf keeps moving after the character stops.
 
-| Start here | What you can do |
-| --- | --- |
-| [Creator](apps/desktop) | Select features, open a native project, inspect poses, prepare layered artwork and launch local export workflows. |
-| [Feature Studio](apps/feature-studio) | Try movements by body region, set intensity and view a procedural character preview. Settings currently live in memory. |
-| [Offline preview](apex/preview/index.html) | Open this file in a browser after cloning. Try six body and face movements plus a scarf damping study. |
+All seven studies run in your browser. You can try them without uploading artwork or downloading a model. After cloning, open [apex/preview/index.html](apex/preview/index.html) locally to use them offline.
+
+[![Feature Studio with a character preview, motion controls and a body region selector.](docs/media/feature-studio.png)](docs/media/feature-studio.png)
 
 ## Run the desktop apps
 
-Use 64-bit Windows, a recent stable Rust toolchain, the MSVC C++ build tools and Windows SDK. Cargo fetches dependencies on the first build. Feature Studio also uses a pinned Rune Git revision.
+Use Windows x64, stable Rust, MSVC C++ build tools, a Windows SDK and a Vulkan or DirectX GPU. The first build fetches Cargo dependencies including a pinned Rune revision from GitHub.
 
 ~~~powershell
 git clone https://github.com/levox00/Kiku-Waifu.git
@@ -33,30 +36,28 @@ cd Kiku-Waifu
 cargo run --locked --manifest-path apps/feature-studio/Cargo.toml
 ~~~
 
-For Creator, run this from the same directory.
+In [Feature Studio](apps/feature-studio), choose a body region and adjust the movement. Settings stay in memory for this session. To open [Creator](apps/desktop), run this command from the same directory.
 
 ~~~powershell
 cargo run --locked --manifest-path apps/desktop/Cargo.toml
 ~~~
 
-Kiku Waifu is the working name. Native projects use the `avatar.apex` format. The Rust interfaces can start without inference weights. To render a project or run a generation job, follow the [setup guide](docs/setup.md). No training data, model weights, user artwork, editor binaries, runtime exports or API secrets are shipped here.
-
 ## From artwork to a live avatar
 
-1. Try the movement you want in Feature Studio. Use artwork you have permission to process.
-2. Use Creator or the local Python tools to prepare a native project or layered artwork. An editable Cubism model still needs authoring and a runtime export in Cubism Editor.
-3. Load the exported `.model3.json`, `.moc3` and textures in [Kiku Model Viewer](https://github.com/levox00/Kiku-Model-Viewer). The viewer runs independently of the Creator.
-4. For a voice companion, see [Kiku Discord Studio](https://github.com/levox00/Kiku) and the [integration notes](docs/projects.md). Virtual camera output is an opt-in action on the user's own PC.
+1. Use artwork you have permission to process. In Creator, inspect poses and prepare layered artwork. Keep the native `avatar.apex` file with its project folder.
+2. Finish rigging in Cubism Editor and export the runtime package. A PSD or preview alone cannot guarantee an editable rig or VTube Studio compatibility.
+3. Open the exported `.model3.json` with its `.moc3` and textures in [Kiku Model Viewer](https://github.com/levox00/Kiku-Model-Viewer). To add voice, connect it to [Kiku Discord Studio](https://github.com/levox00/Kiku). You decide whether to start the virtual camera.
 
 ## Development
 
-[Build and tests](docs/setup.md) · [Project boundaries](docs/projects.md) · [Schema definitions](packages/schemas/contracts.v1.json)
+Kiku Waifu is a working title. The Rust interfaces start without model weights. Rendering and generation are under development and may require [local Python tools and external providers](docs/setup.md). The repository excludes training data, weights, user artwork, editor binaries, runtime exports and credentials.
 
-The app and generation pipeline are under development. The public source includes local adapters with optional external dependencies. A preview or PSD export alone does not establish a complete editable rig or VTube Studio compatibility.
+[Build guide](docs/setup.md) · [Offline demo](apex/preview/index.html) · [Project boundaries](docs/projects.md) · [Schema](packages/schemas/contracts.v1.json)
 
-## Take part
+## Community
 
-[Share a movement study](https://github.com/levox00/Kiku/discussions/categories/show-and-tell) · [Get help](SUPPORT.md) · [Report a bug or request a feature](https://github.com/levox00/Kiku-Waifu/issues/new/choose) · [Contribute](CONTRIBUTING.md)
+[Questions](https://github.com/levox00/Kiku/discussions/categories/q-a) · [Share an example](https://github.com/levox00/Kiku/discussions/categories/show-and-tell) · [Ideas](https://github.com/levox00/Kiku/discussions/categories/ideas) · [Bugs and feature requests](https://github.com/levox00/Kiku-Waifu/issues/new/choose)
 
-Include the movement and settings you tried so others can reproduce the result.
-Keep private artwork local. [Code of conduct](CODE_OF_CONDUCT.md) · [Security reports](SECURITY.md)
+When sharing a study, include the movement and settings so others can reproduce it. Remove credentials, private files and personal information before posting.
+
+[Support](SUPPORT.md) · [Contribute](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Private security reports](SECURITY.md)
